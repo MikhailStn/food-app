@@ -1,38 +1,46 @@
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import styles from './Header.module.scss';
 
 export default function Header() {
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
-        <Link to="/" className={styles.logo}>
-          🍕 FoodDelivery
-        </Link>
-        <nav className={styles.nav}>
-          <NavLink 
-            to="/about" 
-            className={({ isActive }) => (isActive ? styles.active : '')}
-          >
-            О нас
-          </NavLink>
-          <NavLink 
-            to="/lunch" 
-            className={({ isActive }) => (isActive ? styles.active : '')}
-          >
-            Собрать ланч
-          </NavLink>
-          <NavLink 
-            to="/orders" 
-            className={({ isActive }) => (isActive ? styles.active : '')}
-          >
-            Заказы
-          </NavLink>
-          <NavLink 
-            to="/contacts" 
-            className={({ isActive }) => (isActive ? styles.active : '')}
-          >
-            Контакты
-          </NavLink>
+      <div className={styles.header__container}>
+        <h1 className={styles.header__logo}>Food Construct</h1>
+        <nav className={styles.header__nav}>
+          <ul className={styles.header__nav_list}>
+            <li>
+              <NavLink 
+                to="/about" 
+                className={({ isActive }) => isActive ? `${styles.header__nav_link} ${styles.active}` : styles.header__nav_link}
+              >
+                О нас
+              </NavLink>
+            </li>
+            <li>
+              <NavLink 
+                to="/lunch" 
+                className={({ isActive }) => isActive ? `${styles.header__nav_link} ${styles.active}` : styles.header__nav_link}
+              >
+                Собрать ланч
+              </NavLink>
+            </li>
+            <li>
+              <NavLink 
+                to="/orders" 
+                className={({ isActive }) => isActive ? `${styles.header__nav_link} ${styles.active}` : styles.header__nav_link}
+              >
+                Заказы
+              </NavLink>
+            </li>
+            <li>
+              <NavLink 
+                to="/contacts" 
+                className={({ isActive }) => isActive ? `${styles.header__nav_link} ${styles.active}` : styles.header__nav_link}
+              >
+                Контакты
+              </NavLink>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
