@@ -327,3 +327,76 @@
     opacity: 0.8;
   }
 }
+.checkoutPanel {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  box-shadow: 0 -2px 16px rgb(0 0 0 / 12%);
+  border-radius: 12px 12px 0 0;
+
+  a {
+    color: #17654f;
+    font-weight: 600;
+  }
+
+  [aria-disabled='true'] {
+    color: #666;
+  }
+}
+
+
+.checkoutPage {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 24px) 0;
+
+  .dishSection {
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .dishGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+
+    @media (max-width: 840px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .dishCardImage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .orderSection {
+    padding-inline: 0;
+  }
+}
+
+.checkoutEmpty {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background-color: #fafafa;
+  text-align: center;
+  line-height: 1.5;
+
+  a {
+    color: #17654f;
+    font-weight: 600;
+  }
+}
