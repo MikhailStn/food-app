@@ -1,0 +1,185 @@
+.about {
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+
+  &__container {
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    width: 100%;
+    max-width: 1280px;
+    padding: 20px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  &__image {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+  
+
+  &__text {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__title {
+    font-size: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: rgb(226, 80, 43);
+  }
+
+  &__description {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  &__advantages_list {
+    padding-left: 20px;
+  }
+
+  &__advantages_item {
+    font-weight: bold;
+  }
+}
+
+.advantages {
+  font-size: 20px;
+  padding-top: 40px;
+}
+
+.table {
+  display: flex;
+  justify-content: center;
+  background-color: #dfdfdf;
+
+  &__container {
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1280px;
+    padding: 20px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+
+    &_title {
+      font-size: 50px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: rgb(226, 80, 43);
+      text-align: center;
+
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.customTable {
+  width: 100%;
+  max-width: 800px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  thead {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+  }
+
+  th {
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    text-align: left;
+
+    &:nth-child(3),
+    &:nth-child(4) {
+      text-align: right;
+    }
+  }
+
+  td {
+    padding: 14px 16px;
+    font-size: 15px;
+    color: #212529;
+    border-bottom: 1px solid #f1f3f5;
+    transition: background-color 0.2s ease;
+  }
+
+  tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+
+  :global(.col-number) {
+    width: 48px;
+    color: #868e96;
+    text-align: center;
+  }
+
+  :global(.col-name) {
+    text-align: left;
+  }
+
+  :global(.col-count) {
+    text-align: right;
+  }
+
+  :global(.col-price) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 800px) {
+    .about__image {
+    width: 300px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .about__container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about__title, .table__container_title {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .th, td {
+    padding: 5px;
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 400px) {
+  .table__wrapper {
+    overflow-x: auto;
+  }
+
+  .about__image {
+    width: 250px;
+  }
+}

@@ -1,0 +1,402 @@
+
+.lunchMenu {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.dishSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dishSectionTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.dishGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(25%, 1fr));
+  gap: 24px;
+  
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.dishCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.dishCardImage {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.dishCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.dishCardPrice {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000;
+}
+
+.dishCardName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  flex-grow: 1;
+}
+
+.dishCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.dishCardWeight {
+  font-size: 14px;
+  color: #888;
+}
+
+.addButton {
+  background-color: #f0f0f0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #e2e2e2;
+  }
+}
+
+// форма
+.orderSection {
+  background-color: #ffffff;
+  padding: 60px 20px 80px;
+  border-top: 1px solid #eaeaea;
+
+  &Title {
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #000;
+  }
+}
+
+.orderForm {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.orderFormGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.orderFormFieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orderFormLegend {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #000;
+}
+
+.orderFormField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderFormFieldCheckbox {
+  flex-direction: row;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.orderFormLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+.orderFormInput,
+.orderFormSelect,
+.orderFormTextarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #767676;
+  border-radius: 2px;
+  background-color: #fff;
+  box-sizing: border-box;
+  font-family: inherit;
+
+  &:focus {
+    outline: 2px solid #000;
+  }
+}
+
+.orderFormTextarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.orderFormCheckboxLabel,
+.orderFormRadioLabel {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.orderFormHint {
+  font-size: 12px;
+  font-style: italic;
+  color: #555;
+  margin-top: 2px;
+}
+
+.orderFormButtons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.orderFormBtn {
+  padding: 8px 18px;
+  font-size: 14px;
+  background-color: #fff;
+  border: 1px solid #000;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &Submit {
+    font-weight: 700;
+  }
+
+  &Reset {
+    font-weight: 400;
+  }
+}
+
+
+/* Подсвечивание выбранной карточки */
+.dishCardSelected {
+  border: 2px solid #ea5a5a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Оформление списка "Ваш заказ" */
+.emptyOrderBlock {
+  padding: 12px 0;
+}
+
+.emptyOrderText {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.selectedDishesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orderCategoryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderCategoryTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.orderCategoryValue {
+  font-size: 15px;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.orderTotalItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.orderTotalTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.orderTotalValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c8553; // Зеленый цвет по макету
+  cursor: pointer;
+  transition: opacity 0.2s ease, text-decoration 0.2s ease;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  // Стили активного выбранного фильтра
+  &Active {
+    font-weight: 800;
+    text-decoration: underline;
+    opacity: 0.8;
+  }
+}
+.checkoutPanel {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  box-shadow: 0 -2px 16px rgb(0 0 0 / 12%);
+  border-radius: 12px 12px 0 0;
+
+  a {
+    color: #17654f;
+    font-weight: 600;
+  }
+
+  [aria-disabled='true'] {
+    color: #666;
+  }
+}
+
+
+.checkoutPage {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 24px) 0;
+
+  .dishSection {
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .dishGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+
+    @media (max-width: 840px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .dishCardImage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .orderSection {
+    padding-inline: 0;
+  }
+}
+
+.checkoutEmpty {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background-color: #fafafa;
+  text-align: center;
+  line-height: 1.5;
+
+  a {
+    color: #17654f;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,80 @@
+@use 'sass:map';
+
+@import 'bootstrap/scss/functions';
+
+$success: #17654f;
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+$landing-utilities: ();
+@each $key in width, height, align-items, justify-content, display, font-size, font-weight, margin-bottom, margin-top, padding, padding-x, padding-y {
+  $landing-utilities: map.set($landing-utilities, $key, map.get($utilities, $key));
+}
+$utilities: $landing-utilities;
+
+.landing-page {
+  --bs-body-color: #222820;
+  --bs-body-bg: #fff;
+  --bs-border-color: #b7c1b6;
+  --bs-border-width: 1px;
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-lg: 0.75rem;
+  --bs-secondary-color: #4b594e;
+
+  color: var(--bs-body-color);
+  line-height: 1.55;
+
+  @import 'bootstrap/scss/containers';
+  @import 'bootstrap/scss/grid';
+  @import 'bootstrap/scss/images';
+  @import 'bootstrap/scss/buttons';
+  @import 'bootstrap/scss/forms/labels';
+  @import 'bootstrap/scss/forms/form-control';
+  @import 'bootstrap/scss/utilities/api';
+
+  .landing-hero {
+    background: #f6f1e7;
+  }
+
+  .landing-brand {
+    color: #17654f;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .landing-title {
+    font-size: clamp(2.15rem, 4vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .landing-photo {
+    display: block;
+    height: auto;
+    border-radius: 20px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .landing-benefit,
+  .landing-form {
+    border: 1px solid #e0e6dc;
+    border-radius: 16px;
+    background: #f7f9f5;
+  }
+
+  .landing-cta {
+    border-radius: 20px;
+    background: #193d2d;
+    color: #fff;
+  }
+
+  .landing-form {
+    margin: 0;
+  }
+}
